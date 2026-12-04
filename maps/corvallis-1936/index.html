@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta property="og:site_name" content="Rob Chohan Maps"/><link rel="canonical" href="https://RobChohan.com/maps/corvallis-1936"/><meta name="twitter:url" content="https://RobChohan.com/maps/corvallis-1936"/><meta property="og:url" content="https://RobChohan.com/maps/corvallis-1936"/><title>Corvallis 1936 | Rob Chohan Maps</title><meta name="twitter:title" content="Corvallis 1936 | Rob Chohan Maps"/><meta property="og:title" content="Corvallis 1936 | Rob Chohan Maps"/><meta name="description" content="A living map of Oregon Agricultural College in 1936"/><meta name="twitter:description" content="A living map of Oregon Agricultural College in 1936"/><meta property="og:description" content="A living map of Oregon Agricultural College in 1936"/><meta name="twitter:card" content="summary_large_image"/><link rel="stylesheet" href="/styles.css" type="text/css"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="shortcut icon" href="/images/favicon.png" type="image/png"/><link rel="alternate" href="/feed.rss" type="application/rss+xml" title="Subscribe to Rob Chohan Maps"/><meta name="twitter:image" content="https://RobChohan.com/assets/images/corvallis-1936.jpg"/><meta property="og:image" content="https://RobChohan.com/assets/images/corvallis-1936.jpg"/></head><body class="item-page"><header><div class="wrapper"><a href="/" class="site-name">Rob Chohan Maps</a></div></header><div class="wrapper"><article><small>File under: </small><ul class="tag-list"><li><a href="/tags/osu">OSU</a></li></ul><div class="content"><p>A map of Oregon State University from a 1936 Department of Agriculture aerial survey.</p><p>The photo taken by an unlisted photographer from the Department of Agriculture captured a perfect shot of Oregon Agricultural College in 1936.<br><br>The photo needed a little Geospatial cleaning from the digital age to georeference and overlay present day aerial imagery and street names.<br><br>Rob C.</p><!-- 
+I came across “image 72” of the [Benton County Aerial Mosaic Map, 1936](https://oregondigital.org/catalog?&amp;q[]=Benton%20County%20Aerial%20Mosaic%20Map,%201936&amp;search_field=all_fields), while perusing the OSU Special Collections & Archives Research Center at [OregonDigital.org](https://oregondigital.org).  This aerial image was almost near perfectly aligned north as any modern digital map would be.  
+
+The photo taken by an unlisted photographer from the Department of Agriculture captured a perfect shot of Oregon Agricultural College in 1936.  
+
+The photo needed a little Geospatial cleaning from the digital age to georeference and overlay present day aerial imagery and street names.  
+
+The result is a pleasing view of life almost 100 years ago.
+
+* Extending from Harrison Blvd on the north
+* West out to 53rd Street
+* East to Jefferson & 6th Street in downtown Corvallis
+* South to Western Boulevard 
+
+--><iframe class="stw-map" src="/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&amp;token=/services/jwt&amp;demo=1" title="Map" style="width:100%;max-width:100%;height:540px;border:0" loading="lazy"></iframe>
+<script>(function(s){var f=s.previousElementSibling;if(/\.local$|^localhost$|^127\./.test(location.hostname))f.src+="&debug=1"})(document.currentScript)</script><p>Source: OSU Special Collections &amp; Archives Research Center at <a href="https://oregondigital.org">OregonDigital.org</a></p><p>This map was built over several years from 2023 to 2026. The web version with the full geopspatial stack (PMTiles, MapKit, and Share the World) was first introduced in December 2026.</p><!-- 
+## Architecture
+
+The map is one GeoJSON file, [corvallis-1936.geojson](/assets/geojson/corvallis-1936.geojson), drawn by Share the World JS (MapKit JS) over the 1936 aerial tiles (`tilejson`).
+
+* **Points.** Landmarks before 1936 carry `title`, `description` (the year and the name the college went by) and `mapkit:displayPriority`. The older and more important a building, the higher its priority, so it keeps its label when labels collide.
+* **Search.** The search field matches `title`, then `search` terms, then `description`. A feature's `"search"` string adds terms, for example `"OAC"` for `1889, Oregon Agricultural College` (also `OSC`, `OSAC`, `OSU`). `"search": false` keeps a feature out of search.
+* **Callout density.** `"calloutDensity"` in the `stw` object is a unitless fraction from 0 to 1, set to **0.5** here. A prioritised label gets (1 - calloutDensity) x 60 CSS pixels of clear space on each side, so 0 shows the fewest labels at first load and 1 hides a label only when it overlaps another. Add `?density=` to the page URL to override it.
+
+Try the same map at each density (each link opens the raw map, `.local` hosts also show the `calloutDensity` slider):
+
+* [calloutDensity 0](/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&token=/services/jwt&search=1&colorscheme=0&mutedbutton=0&heading=0&density=0)
+* [calloutDensity 0.25](/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&token=/services/jwt&search=1&colorscheme=0&mutedbutton=0&heading=0&density=0.25)
+* [calloutDensity 0.5](/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&token=/services/jwt&search=1&colorscheme=0&mutedbutton=0&heading=0&density=0.5)
+* [calloutDensity 0.75](/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&token=/services/jwt&search=1&colorscheme=0&mutedbutton=0&heading=0&density=0.75)
+* [calloutDensity 1](/stw/index.html?src=/assets/geojson/corvallis-1936.geojson&token=/services/jwt&search=1&colorscheme=0&mutedbutton=0&heading=0&density=1)
+ --></div></article></div><footer></footer><script src="/stw/stw-embed.js" defer></script></body></html>

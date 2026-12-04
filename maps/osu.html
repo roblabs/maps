@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgo=" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oregon State University National Historic District</title>
+  <meta property="og:title" content="Oregon State University National Historic District" /> 
+  <meta property="og:description" content="Oregon State University National Historic District">
+  <meta property="og:locale" content="en" />
+  <meta property="og:type" content="map" />
+  <meta property="og:url" content="https://RobChohan.com/maps/osu.html" />
+  <meta property="og:image:url" content="http://localhost:5173/maps/osu.jpeg" />
+  <meta property="og:image:secure_url" content="http://localhost:5173/maps/osu.jpeg" />
+  <meta property="og:image" content="http://localhost:5173/maps/osu.jpeg" />
+  <!-- TODO: support for multiple og:image -->
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Oregon State University National Historic District" />
+
+  <style>
+.container {
+    font-family: "Helvetica Neue", sans-serif;
+    position: relative;
+}
+
+#map {
+    width: 100vw;
+    height: 100vh;
+}
+
+.circle-annotation {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    color: #FFF;
+    background-color: rgb(127, 127, 127);
+    text-align: center;
+    line-height: 12px;
+    font-size: 12px;
+}
+.circle-annotation-title {
+    position: absolute;
+    top: 20px;
+    left: -42px;
+    width: 100px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Same button as Share the World (ShareTheWorldJS stw.css): the size of MapKit's map type switcher, 9px to its left. */
+#fullscreen {
+    --size: 36px;
+    position: absolute; top: 9px; right: calc(9px + var(--size) + 9px); z-index: 10; width: var(--size); height: var(--size);
+    padding: 0; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    color: #6e7479; background: rgba(255, 255, 255, 0.72); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+@media (pointer: coarse) { #fullscreen { --size: 44px; } }
+#fullscreen:hover { background: rgba(255, 255, 255, 0.9); }
+#fullscreen svg { width: 54%; height: 54%; }
+/* The map is satellite, so MapKit draws its controls dark whatever the system appearance. */
+#fullscreen { color: #a3a7b3; background: rgba(28, 30, 40, 0.72); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.2); }
+#fullscreen:hover { background: rgba(28, 30, 40, 0.9); }
+  </style>
+  <script type="module" crossorigin src="/maps/assets/osu-DRx_wSqH.js"></script>
+  <link rel="modulepreload" crossorigin href="/maps/assets/token-D5_eC6oK.js">
+  <link rel="stylesheet" crossorigin href="/maps/assets/token-DRXadvmM.css">
+</head>
+
+<body>
+
+  <button id="fullscreen" type="button"><svg viewBox="0 0 29 29"><path></path></svg></button>
+  <div class="container">
+    <div id="map"></div>
+  </div>
+  <script>
+    // Icons and toggle logic from ShareTheWorldJS stw-geojson.js (addFullscreenButton).
+    const OUT = "M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1z";
+    const IN = "M5 5l7.5 7.5M12.5 7v5.5H7M24 5l-7.5 7.5M16.5 7v5.5H22M5 24l7.5-7.5M12.5 22v-5.5H7M24 24l-7.5-7.5M16.5 22v-5.5H22";
+    const button = document.getElementById("fullscreen");
+    const path = button.querySelector("path");
+    function show(on) {
+      button.title = on ? "Exit full screen" : "Full screen";
+      button.setAttribute("aria-label", button.title);
+      path.setAttribute("d", on ? IN : OUT);
+      path.setAttribute("fill", on ? "none" : "currentColor");
+      if (on) { path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "2"); } else path.removeAttribute("stroke");
+    }
+    button.addEventListener("click", () => {
+      if (!document.fullscreenEnabled) window.open(location.pathname, "_top");
+      else if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    });
+    document.addEventListener("fullscreenchange", () => show(!!document.fullscreenElement));
+    show(false);
+
+    // The bundle fits the items once with MapKit's default padding and never again. This fits them with padding,
+    // and fits them again when the viewport changes (full screen, iframe resize) until the customer has moved the map.
+    (function () {
+      let map = null, moved = false, timer = null;
+      // showItems left the district well inside the frame, so the bounds are computed from the coordinates directly.
+      const fit = () => {
+        const points = [];
+        map.overlays.forEach((o) => (o.points || []).forEach((c) => points.push(c)));
+        map.annotations.forEach((a) => points.push(a.coordinate));
+        if (!points.length) return;
+        const lats = points.map((c) => c.latitude), lons = points.map((c) => c.longitude);
+        const south = Math.min(...lats), north = Math.max(...lats), west = Math.min(...lons), east = Math.max(...lons);
+        const margin = 1.2;
+        map.setRegionAnimated(new mapkit.CoordinateRegion(
+          new mapkit.Coordinate((south + north) / 2, (west + east) / 2),
+          new mapkit.CoordinateSpan(Math.max((north - south) * margin, 0.001), Math.max((east - west) * margin, 0.001))), false);
+      };
+      const refit = () => { clearTimeout(timer); timer = setTimeout(() => { if (map && !moved) fit(); }, 400); };
+      const poll = setInterval(() => {
+        if (!window.mapkit || !mapkit.maps || !mapkit.maps[0]) return;
+        clearInterval(poll);
+        map = mapkit.maps[0];
+        // zoom-start also fires for programmatic changes, so only the customer's own input counts as moving the map.
+        ["pointerdown", "wheel", "touchstart", "keydown"].forEach((name) => document.addEventListener(name, () => { moved = true; }, { passive: true }));
+        map.addEventListener("region-change-end", function once() {
+          map.removeEventListener("region-change-end", once);
+          setTimeout(() => { if (!moved) fit(); }, 1500);
+        });
+      }, 200);
+      document.addEventListener("fullscreenchange", refit);
+      window.addEventListener("resize", refit);
+    })();
+  </script>
+</body>
+
+</html>
